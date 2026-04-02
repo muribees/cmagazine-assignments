@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cmagazine Story Assignments</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --surface2: #242424;
+      --border: #333;
+      --text: #e8e8e8;
+      --text-muted: #888;
+      --accent: #c4a0ff;
+      --accent-dim: #6b3fa0;
+      --danger: #ff6b6b;
+      --success: #6bffb8;
+      --warning: #ffd96b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header h1 span { color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      gap: 0.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+
+    .tab {
+      padding: 0.75rem 1.25rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .panel { display: none; padding: 2rem; max-width: 1400px; margin: 0 auto; }
+    .panel.active { display: block; }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea { resize: vertical; min-height: 60px; }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary { background: var(--accent); color: #111; }
+    .btn-primary:hover { background: #d4b3ff; }
+    .btn-danger { background: var(--danger); color: #111; }
+    .btn-danger:hover { opacity: 0.85; }
+    .btn-success { background: var(--success); color: #111; }
+    .btn-success:hover { opacity: 0.85; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.8rem; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+
+    /* Staff list table */
+    .staff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .staff-table th {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .staff-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .staff-table tr:hover { background: var(--surface2); }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-high { background: #ff6b6b33; color: #ff6b6b; }
+    .badge-medium { background: #ffd96b33; color: #ffd96b; }
+    .badge-low { background: #6bffb833; color: #6bffb8; }
+
+    .choices-list {
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .choice-chip {
+      padding: 0.15rem 0.5rem;
+      background: var(--accent-dim);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .choice-chip .rank { font-weight: 700; color: var(--accent); margin-right: 0.25rem; }
+
+    /* Story config */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .story-config-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .story-config-card .story-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .story-config-card input {
+      width: 70px;
+      text-align: center;
+    }
+
+    /* Ranking grid */
+    .ranking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .ranking-grid label {
+      font-size: 0.7rem;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Visual spread checkboxes */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.6rem;
+      background: var(--surface2);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+
+    .checkbox-item:hover { background: #2a2a2a; }
+    .checkbox-item input[type="checkbox"] { width: auto; accent-color: var(--accent); }
+
+    /* Assignment results */
+    .assignment-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .assignment-card h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .assignment-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .assignment-staff {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .assignment-staff-chip {
+      padding: 0.2rem 0.6rem;
+      background: var(--accent-dim);
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .assignment-staff-chip .pref { color: var(--accent); font-weight: 600; }
+
+    .workload-bar-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .workload-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .workload-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+
+    .workload-label { font-size: 0.75rem; color: var(--text-muted); min-width: 60px; text-align: right; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--surface2);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-card .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat-card .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-top: 0.25rem; }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state p { margin-bottom: 1rem; }
+
+    .flex-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+
+    .scroll-x { overflow-x: auto; }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 100;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 5vh;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: 95%;
+      max-width: 900px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 { margin-bottom: 1.25rem; }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+
+    /* Import section */
+    .import-area {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .import-area:hover { border-color: var(--accent); }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+    .visual-tag {
+      padding: 0.15rem 0.5rem;
+      background: #3fa06b33;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      color: var(--success);
+    }
+
+    @media (max-width: 768px) {
+      .tabs { overflow-x: auto; padding: 0 1rem; }
+      .panel { padding: 1rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .ranking-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><span>c</span>magazine — Story Assignments</h1>
+  <div>
+    <button class="btn btn-outline btn-sm" onclick="exportData()">Export JSON</button>
+    <button class="btn btn-outline btn-sm" onclick="document.getElementById('importFile').click()">Import JSON</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('staff')">Staff</button>
+  <button class="tab" onclick="switchTab('stories')">Stories &amp; Pages</button>
+  <button class="tab" onclick="switchTab('assignments')">Generate Assignments</button>
+</div>
+
+<!-- ==================== STAFF PANEL ==================== -->
+<div id="panel-staff" class="panel active">
+  <div class="flex-between">
+    <h2>Staff Members</h2>
+    <div style="display:flex;gap:0.5rem;">
+      <button class="btn btn-outline btn-sm" onclick="openCSVImport()">Import CSV</button>
+      <button class="btn btn-primary" onclick="openStaffModal()">+ Add Staff</button>
+    </div>
+  </div>
+
+  <div id="staffList">
+    <div class="empty-state">
+      <p>No staff members added yet.</p>
+      <button class="btn btn-primary" onclick="openStaffModal()">+ Add First Staff Member</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== STORIES PANEL ==================== -->
+<div id="panel-stories" class="panel">
+  <h2>Story Page Counts</h2>
+  <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1rem;">Set how many pages each story has. This is used to balance workload across staff.</p>
+  <div class="card">
+    <h3>Written Stories</h3>
+    <div class="story-grid" id="storyPageGrid"></div>
+  </div>
+  <div class="card">
+    <h3>Visual Spreads</h3>
+    <div class="story-grid" id="visualPageGrid"></div>
+  </div>
+</div>
+
+<!-- ==================== ASSIGNMENTS PANEL ==================== -->
+<div id="panel-assignments" class="panel">
+  <div class="flex-between">
+    <h2>Story Assignments</h2>
+    <div style="display:flex;gap:0.5rem;align-items:center;">
+      <label style="margin:0;text-transform:none;font-size:0.85rem;color:var(--text);">
+        Max staff per story:
+        <input type="number" id="maxPerStory" value="3" min="1" max="10" style="width:60px;margin-left:0.4rem;">
+      </label>
+      <button class="btn btn-success" onclick="generateAssignments()">Generate Assignments</button>
+    </div>
+  </div>
+
+  <div id="assignmentStats"></div>
+  <div id="assignmentResults">
+    <div class="empty-state">
+      <p>Add staff and configure stories, then click Generate to create balanced assignments.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== STAFF MODAL ==================== -->
+<div class="modal-overlay" id="staffModal">
+  <div class="modal">
+    <h2 id="modalTitle">Add Staff Member</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="staffName" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label>Effort Level</label>
+        <select id="staffEffort">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Top 5 Story Choices (rank 1-5)</h3>
+      <p style="color:var(--text-muted);font-size:0.8rem;margin-bottom:0.75rem;">Select a rank for up to 5 stories. 1 = top choice.</p>
+      <div id="storyRankingInputs"></div>
+    </div>
+
+    <div class="card">
+      <h3>Visual Spreads (check all interested)</h3>
+      <div class="checkbox-grid" id="visualCheckboxes"></div>
+    </div>
+
+    <div class="card">
+      <h3>Additional Preferences</h3>
+      <div class="form-group">
+        <label>Favorite Perspectives/Editorials</label>
+        <input type="text" id="staffPerspectives" placeholder="e.g., social justice, humor, OTHER...">
+      </div>
+      <div class="form-group">
+        <label>Favorite Featured Artist</label>
+        <input type="text" id="staffFeaturedArtist" placeholder="e.g., Lily, or another name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Interested in Cover Article?</label>
+          <select id="staffCover">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+            <option value="maybe">Maybe</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Written Story + Visual?</label>
+          <select id="staffWrittenVisual">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+            <option value="maybe">Maybe</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Best Cover Story Ideas</label>
+        <textarea id="staffCoverIdeas" placeholder="What do they think are the best cover stories?"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Anything Else to Consider</label>
+        <textarea id="staffNotes" placeholder="Any notes or considerations..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeStaffModal()">Cancel</button>
+      <button class="btn btn-primary" id="saveStaffBtn" onclick="saveStaff()">Add Staff</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CSV IMPORT MODAL ==================== -->
+<div class="modal-overlay" id="csvModal">
+  <div class="modal">
+    <h2>Import Staff from CSV</h2>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1rem;">
+      Paste CSV data from Google Forms export. The tool will auto-detect column mappings based on the header row.
+    </p>
+    <div class="form-group">
+      <label>CSV Data</label>
+      <textarea id="csvInput" rows="10" placeholder="Paste CSV data here (include the header row)..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeCSVModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="parseCSV()">Import</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ======================== DATA ========================
+const STORIES = [
+  "Disregard of women's health", "Greek life", "Post-high school pathways",
+  "Skateboarding", "Horse-racing culture", "Why I became a teacher",
+  "Performative resumes", "Foraging/gathering", "Needoh/fidget",
+  "Movie marketing", "Trader Joe's sign artist", "AI and Sci-Fi films",
+  "Model kit hobby", "Florists", "Tattoos", "Concert photographers",
+  "Music carries memories", "Festival culture", "Signature movie composers",
+  "Radio", "Cheating", "FA: Lily"
+];
+
+const VISUAL_SPREADS = [
+  "Greek life", "Trader Joe's sign artist", "Concert photographers",
+  "What seniors are bringing to college", "Beach vs mountain",
+  "Mother's Day", "Senior advice", "Senior playlist",
+  "Hiking trails", "How prompose", "Different fashion styles", "Festival Culture"
+];
+
+let staff = [];
+let storyPages = {};
+let visualPages = {};
+let editingIndex = -1;
+
+// Initialize page counts
+STORIES.forEach(s => storyPages[s] = 2);
+VISUAL_SPREADS.forEach(s => visualPages[s] = 2);
+
+// ======================== TABS ========================
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.tab[onclick="switchTab('${tab}')"]`).classList.add('active');
+  document.getElementById(`panel-${tab}`).classList.add('active');
+  if (tab === 'stories') renderStoryPages();
+}
+
+// ======================== STORY PAGES ========================
+function renderStoryPages() {
+  const grid = document.getElementById('storyPageGrid');
+  grid.innerHTML = STORIES.map(s => `
+    <div class="story-config-card">
+      <span class="story-name">${s}</span>
+      <input type="number" min="1" max="20" value="${storyPages[s]}"
+        onchange="storyPages['${s.replace(/'/g, "\\'")}'] = +this.value">
+      <span style="font-size:0.75rem;color:var(--text-muted)">pgs</span>
+    </div>
+  `).join('');
+
+  const vgrid = document.getElementById('visualPageGrid');
+  vgrid.innerHTML = VISUAL_SPREADS.map(s => `
+    <div class="story-config-card">
+      <span class="story-name">${s}</span>
+      <input type="number" min="1" max="20" value="${visualPages[s]}"
+        onchange="visualPages['${s.replace(/'/g, "\\'")}'] = +this.value">
+      <span style="font-size:0.75rem;color:var(--text-muted)">pgs</span>
+    </div>
+  `).join('');
+}
+
+// ======================== STAFF MODAL ========================
+function openStaffModal(index) {
+  editingIndex = index !== undefined ? index : -1;
+  document.getElementById('modalTitle').textContent = editingIndex >= 0 ? 'Edit Staff Member' : 'Add Staff Member';
+  document.getElementById('saveStaffBtn').textContent = editingIndex >= 0 ? 'Save Changes' : 'Add Staff';
+
+  // Build ranking inputs
+  const container = document.getElementById('storyRankingInputs');
+  container.innerHTML = STORIES.map(s => `
+    <div style="display:flex;align-items:center;gap:0.5rem;padding:0.35rem 0;border-bottom:1px solid var(--border);">
+      <span style="flex:1;font-size:0.85rem;">${s}</span>
+      <select data-story="${s}" class="story-rank-select" style="width:80px;">
+        <option value="">—</option>
+        <option value="1">1st</option>
+        <option value="2">2nd</option>
+        <option value="3">3rd</option>
+        <option value="4">4th</option>
+        <option value="5">5th</option>
+      </select>
+    </div>
+  `).join('');
+
+  // Build visual checkboxes
+  const vContainer = document.getElementById('visualCheckboxes');
+  vContainer.innerHTML = VISUAL_SPREADS.map(s => `
+    <label class="checkbox-item">
+      <input type="checkbox" data-visual="${s}">
+      ${s}
+    </label>
+  `).join('');
+
+  // If editing, populate
+  if (editingIndex >= 0) {
+    const m = staff[editingIndex];
+    document.getElementById('staffName').value = m.name;
+    document.getElementById('staffEffort').value = m.effort;
+    document.getElementById('staffPerspectives').value = m.perspectives || '';
+    document.getElementById('staffFeaturedArtist').value = m.featuredArtist || '';
+    document.getElementById('staffCover').value = m.coverInterest || 'no';
+    document.getElementById('staffWrittenVisual').value = m.writtenPlusVisual || 'no';
+    document.getElementById('staffCoverIdeas').value = m.coverIdeas || '';
+    document.getElementById('staffNotes').value = m.notes || '';
+
+    if (m.storyRanks) {
+      Object.entries(m.storyRanks).forEach(([story, rank]) => {
+        const sel = container.querySelector(`select[data-story="${story}"]`);
+        if (sel) sel.value = rank;
+      });
+    }
+    if (m.visualSpreads) {
+      m.visualSpreads.forEach(vs => {
+        const cb = vContainer.querySelector(`input[data-visual="${vs}"]`);
+        if (cb) cb.checked = true;
+      });
+    }
+  } else {
+    document.getElementById('staffName').value = '';
+    document.getElementById('staffEffort').value = 'medium';
+    document.getElementById('staffPerspectives').value = '';
+    document.getElementById('staffFeaturedArtist').value = '';
+    document.getElementById('staffCover').value = 'no';
+    document.getElementById('staffWrittenVisual').value = 'no';
+    document.getElementById('staffCoverIdeas').value = '';
+    document.getElementById('staffNotes').value = '';
+  }
+
+  document.getElementById('staffModal').classList.add('active');
+}
+
+function closeStaffModal() {
+  document.getElementById('staffModal').classList.remove('active');
+}
+
+function saveStaff() {
+  const name = document.getElementById('staffName').value.trim();
+  if (!name) { alert('Please enter a name'); return; }
+
+  const storyRanks = {};
+  document.querySelectorAll('.story-rank-select').forEach(sel => {
+    if (sel.value) storyRanks[sel.dataset.story] = parseInt(sel.value);
+  });
+
+  // Validate max 5 ranked
+  const ranked = Object.keys(storyRanks);
+  if (ranked.length > 5) { alert('Please select at most 5 stories to rank.'); return; }
+
+  // Check for duplicate ranks
+  const rankValues = Object.values(storyRanks);
+  if (new Set(rankValues).size !== rankValues.length) { alert('Each rank (1-5) can only be used once.'); return; }
+
+  const visualSpreads = [];
+  document.querySelectorAll('#visualCheckboxes input[type="checkbox"]:checked').forEach(cb => {
+    visualSpreads.push(cb.dataset.visual);
+  });
+
+  const member = {
+    name,
+    effort: document.getElementById('staffEffort').value,
+    storyRanks,
+    visualSpreads,
+    perspectives: document.getElementById('staffPerspectives').value.trim(),
+    featuredArtist: document.getElementById('staffFeaturedArtist').value.trim(),
+    coverInterest: document.getElementById('staffCover').value,
+    writtenPlusVisual: document.getElementById('staffWrittenVisual').value,
+    coverIdeas: document.getElementById('staffCoverIdeas').value.trim(),
+    notes: document.getElementById('staffNotes').value.trim()
+  };
+
+  if (editingIndex >= 0) {
+    staff[editingIndex] = member;
+  } else {
+    staff.push(member);
+  }
+
+  closeStaffModal();
+  renderStaffList();
+}
+
+function deleteStaff(index) {
+  if (confirm(`Remove ${staff[index].name}?`)) {
+    staff.splice(index, 1);
+    renderStaffList();
+  }
+}
+
+function renderStaffList() {
+  const container = document.getElementById('staffList');
+  if (staff.length === 0) {
+    container.innerHTML = `<div class="empty-state"><p>No staff members added yet.</p>
+      <button class="btn btn-primary" onclick="openStaffModal()">+ Add First Staff Member</button></div>`;
+    return;
+  }
+
+  const rows = staff.map((m, i) => {
+    const rankedStories = Object.entries(m.storyRanks || {})
+      .sort((a, b) => a[1] - b[1])
+      .map(([story, rank]) => `<span class="choice-chip"><span class="rank">#${rank}</span>${story}</span>`)
+      .join('');
+
+    const visuals = (m.visualSpreads || [])
+      .map(v => `<span class="visual-tag">${v}</span>`).join('');
+
+    const effortClass = m.effort === 'high' ? 'badge-high' : m.effort === 'medium' ? 'badge-medium' : 'badge-low';
+
+    return `<tr>
+      <td style="font-weight:600;">${m.name}</td>
+      <td><span class="badge ${effortClass}">${m.effort}</span></td>
+      <td><div class="choices-list">${rankedStories || '<span style="color:var(--text-muted)">None</span>'}</div></td>
+      <td><div class="tag-list">${visuals || '<span style="color:var(--text-muted)">None</span>'}</div></td>
+      <td>${m.coverInterest === 'yes' ? '<span style="color:var(--success)">Yes</span>' : m.coverInterest === 'maybe' ? '<span style="color:var(--warning)">Maybe</span>' : '—'}</td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="openStaffModal(${i})">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteStaff(${i})">Remove</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  container.innerHTML = `<div class="scroll-x"><table class="staff-table">
+    <thead><tr>
+      <th>Name</th><th>Effort</th><th>Story Choices</th><th>Visual Spreads</th><th>Cover?</th><th>Actions</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+// ======================== CSV IMPORT ========================
+function openCSVImport() {
+  document.getElementById('csvInput').value = '';
+  document.getElementById('csvModal').classList.add('active');
+}
+
+function closeCSVModal() {
+  document.getElementById('csvModal').classList.remove('active');
+}
+
+function parseCSV() {
+  const raw = document.getElementById('csvInput').value.trim();
+  if (!raw) { alert('Please paste CSV data'); return; }
+
+  const lines = raw.split('\n').map(line => {
+    const result = [];
+    let current = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') { inQuotes = !inQuotes; }
+      else if (ch === ',' && !inQuotes) { result.push(current.trim()); current = ''; }
+      else { current += ch; }
+    }
+    result.push(current.trim());
+    return result;
+  });
+
+  if (lines.length < 2) { alert('Need at least a header row and one data row'); return; }
+
+  const headers = lines[0].map(h => h.toLowerCase());
+
+  // Find columns
+  const nameCol = headers.findIndex(h => h.includes('name') || h.includes('full name'));
+
+  // Find story ranking columns
+  const storyColMap = {};
+  STORIES.forEach(story => {
+    const idx = headers.findIndex(h => h.includes(story.toLowerCase()));
+    if (idx >= 0) storyColMap[story] = idx;
+  });
+
+  // Find visual spread columns
+  const visualColMap = {};
+  VISUAL_SPREADS.forEach(vs => {
+    const idx = headers.findIndex(h => h.includes('visual') && h.includes(vs.toLowerCase()));
+    if (idx >= 0) visualColMap[vs] = idx;
+  });
+
+  // Find other columns
+  const perspCol = headers.findIndex(h => h.includes('perspectives') || h.includes('editorials'));
+  const artistCol = headers.findIndex(h => h.includes('featured artist'));
+  const coverCol = headers.findIndex(h => h.includes('cover article'));
+  const writVisCol = headers.findIndex(h => h.includes('written story') || h.includes('one visual'));
+  const coverIdeasCol = headers.findIndex(h => h.includes('best cover'));
+  const notesCol = headers.findIndex(h => h.includes('anything') || h.includes('consider'));
+
+  let imported = 0;
+  for (let i = 1; i < lines.length; i++) {
+    const row = lines[i];
+    if (!row || row.length < 2) continue;
+
+    const name = nameCol >= 0 ? row[nameCol] : row[0];
+    if (!name || !name.trim()) continue;
+
+    const storyRanks = {};
+    Object.entries(storyColMap).forEach(([story, col]) => {
+      const val = parseInt(row[col]);
+      if (val >= 1 && val <= 5) storyRanks[story] = val;
+    });
+
+    const visualSpreads = [];
+    Object.entries(visualColMap).forEach(([vs, col]) => {
+      const val = (row[col] || '').toLowerCase();
+      if (val && val !== '' && val !== 'false' && val !== '0' && val !== 'no') {
+        visualSpreads.push(vs);
+      }
+    });
+
+    const coverVal = coverCol >= 0 ? (row[coverCol] || '').toLowerCase() : '';
+    const writVisVal = writVisCol >= 0 ? (row[writVisCol] || '').toLowerCase() : '';
+
+    staff.push({
+      name: name.trim(),
+      effort: 'medium',
+      storyRanks,
+      visualSpreads,
+      perspectives: perspCol >= 0 ? (row[perspCol] || '') : '',
+      featuredArtist: artistCol >= 0 ? (row[artistCol] || '') : '',
+      coverInterest: coverVal.includes('yes') ? 'yes' : coverVal.includes('maybe') ? 'maybe' : 'no',
+      writtenPlusVisual: writVisVal.includes('yes') ? 'yes' : writVisVal.includes('maybe') ? 'maybe' : 'no',
+      coverIdeas: coverIdeasCol >= 0 ? (row[coverIdeasCol] || '') : '',
+      notes: notesCol >= 0 ? (row[notesCol] || '') : ''
+    });
+    imported++;
+  }
+
+  alert(`Imported ${imported} staff members. You may want to edit each to set their effort level.`);
+  closeCSVModal();
+  renderStaffList();
+}
+
+// ======================== ASSIGNMENT ALGORITHM ========================
+function generateAssignments() {
+  if (staff.length === 0) { alert('Add staff members first!'); return; }
+
+  const maxPerStory = parseInt(document.getElementById('maxPerStory').value) || 3;
+
+  // Effort multipliers (how much work capacity someone has)
+  const effortMultiplier = { high: 1.5, medium: 1.0, low: 0.6 };
+
+  // Build preference scores: for each staff, for each story, a score
+  // Rank 1 = 5 points, Rank 2 = 4, etc.
+  const prefScore = (rank) => rank ? (6 - rank) : 0;
+
+  // Initialize assignments
+  const storyAssignments = {};
+  STORIES.forEach(s => storyAssignments[s] = []);
+
+  const staffWorkload = {};
+  staff.forEach(m => staffWorkload[m.name] = 0);
+
+  // Target workload per person (total pages / total capacity)
+  const totalPages = Object.values(storyPages).reduce((a, b) => a + b, 0);
+  const totalCapacity = staff.reduce((sum, m) => sum + effortMultiplier[m.effort], 0);
+  const targetPerUnit = totalPages / totalCapacity;
+
+  // Sort stories by page count descending (assign big ones first)
+  const sortedStories = [...STORIES].sort((a, b) => storyPages[b] - storyPages[a]);
+
+  // Greedy assignment: for each story, find the best staff
+  sortedStories.forEach(story => {
+    const pages = storyPages[story];
+    const pagesPerPerson = pages / maxPerStory;
+
+    // Score each staff member for this story
+    const candidates = staff.map(m => {
+      const capacity = effortMultiplier[m.effort];
+      const target = targetPerUnit * capacity;
+      const currentLoad = staffWorkload[m.name];
+      const headroom = target - currentLoad;
+
+      const pref = prefScore(m.storyRanks ? m.storyRanks[story] : 0);
+      // Combined score: preference is primary, headroom is secondary
+      const score = pref * 10 + headroom * 2;
+
+      return { member: m, score, pref, headroom, currentLoad };
+    })
+    .filter(c => {
+      // Don't overload anyone too much
+      const capacity = effortMultiplier[c.member.effort];
+      const target = targetPerUnit * capacity;
+      return c.currentLoad < target * 1.8;
+    })
+    .sort((a, b) => b.score - a.score);
+
+    // Assign top N candidates
+    const toAssign = candidates.slice(0, maxPerStory);
+    toAssign.forEach(c => {
+      storyAssignments[story].push({
+        name: c.member.name,
+        pref: c.member.storyRanks ? c.member.storyRanks[story] : null
+      });
+      staffWorkload[c.member.name] += pagesPerPerson;
+    });
+  });
+
+  // Visual spread assignments
+  const visualAssignments = {};
+  VISUAL_SPREADS.forEach(vs => {
+    visualAssignments[vs] = staff
+      .filter(m => m.visualSpreads && m.visualSpreads.includes(vs))
+      .map(m => m.name);
+  });
+
+  renderAssignments(storyAssignments, visualAssignments, staffWorkload);
+}
+
+function renderAssignments(storyAssignments, visualAssignments, staffWorkload) {
+  // Stats
+  const totalAssigned = Object.values(storyAssignments).reduce((s, a) => s + a.length, 0);
+  const storiesWithStaff = Object.values(storyAssignments).filter(a => a.length > 0).length;
+  const maxLoad = Math.max(...Object.values(staffWorkload));
+
+  document.getElementById('assignmentStats').innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-value">${staff.length}</div><div class="stat-label">Staff Members</div></div>
+      <div class="stat-card"><div class="stat-value">${storiesWithStaff}/${STORIES.length}</div><div class="stat-label">Stories Covered</div></div>
+      <div class="stat-card"><div class="stat-value">${totalAssigned}</div><div class="stat-label">Total Assignments</div></div>
+      <div class="stat-card"><div class="stat-value">${(totalAssigned / staff.length).toFixed(1)}</div><div class="stat-label">Avg per Person</div></div>
+    </div>
+  `;
+
+  // Workload overview
+  let workloadHTML = `<div class="card"><h3>Workload Balance</h3>`;
+  const effortMultiplier = { high: 1.5, medium: 1.0, low: 0.6 };
+
+  staff.forEach(m => {
+    const load = staffWorkload[m.name] || 0;
+    const capacity = effortMultiplier[m.effort];
+    const totalPages = Object.values(storyPages).reduce((a, b) => a + b, 0);
+    const totalCap = staff.reduce((sum, s) => sum + effortMultiplier[s.effort], 0);
+    const target = (totalPages / totalCap) * capacity;
+    const pct = target > 0 ? Math.min((load / target) * 100, 150) : 0;
+    const color = pct > 120 ? 'var(--danger)' : pct > 90 ? 'var(--warning)' : 'var(--success)';
+
+    workloadHTML += `
+      <div style="margin-bottom:0.5rem;">
+        <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.2rem;">
+          <span>${m.name} <span class="badge badge-${m.effort}" style="margin-left:0.3rem;">${m.effort}</span></span>
+          <span style="color:var(--text-muted)">${load.toFixed(1)} / ${target.toFixed(1)} pages</span>
+        </div>
+        <div class="workload-bar">
+          <div class="workload-bar-fill" style="width:${Math.min(pct, 100)}%;background:${color}"></div>
+        </div>
+      </div>
+    `;
+  });
+  workloadHTML += `</div>`;
+
+  // Story assignments
+  let storiesHTML = `<div class="card"><h3>Story Assignments</h3>`;
+  STORIES.forEach(story => {
+    const assigned = storyAssignments[story];
+    const chips = assigned.map(a =>
+      `<span class="assignment-staff-chip">${a.pref ? `<span class="pref">#${a.pref}</span> ` : ''}${a.name}</span>`
+    ).join('');
+
+    storiesHTML += `
+      <div class="assignment-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h4>${story}</h4>
+          <span style="font-size:0.75rem;color:var(--text-muted)">${storyPages[story]} pages</span>
+        </div>
+        <div class="assignment-staff">${chips || '<span style="color:var(--text-muted);font-size:0.8rem;">Unassigned</span>'}</div>
+      </div>
+    `;
+  });
+  storiesHTML += `</div>`;
+
+  // Visual assignments
+  let visualHTML = `<div class="card"><h3>Visual Spread Volunteers</h3>`;
+  VISUAL_SPREADS.forEach(vs => {
+    const names = visualAssignments[vs];
+    const chips = names.map(n => `<span class="assignment-staff-chip">${n}</span>`).join('');
+    visualHTML += `
+      <div class="assignment-card">
+        <h4>${vs}</h4>
+        <div class="assignment-staff">${chips || '<span style="color:var(--text-muted);font-size:0.8rem;">No volunteers</span>'}</div>
+      </div>
+    `;
+  });
+  visualHTML += `</div>`;
+
+  document.getElementById('assignmentResults').innerHTML = workloadHTML + storiesHTML + visualHTML;
+}
+
+// ======================== EXPORT / IMPORT ========================
+function exportData() {
+  const data = { staff, storyPages, visualPages };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'cmagazine-assignments.json';
+  a.click();
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.staff) staff = data.staff;
+      if (data.storyPages) Object.assign(storyPages, data.storyPages);
+      if (data.visualPages) Object.assign(visualPages, data.visualPages);
+      renderStaffList();
+      alert(`Imported ${staff.length} staff members.`);
+    } catch (err) {
+      alert('Error parsing file: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ======================== INIT ========================
+renderStaffList();
+renderStoryPages();
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('active');
+  });
+});
+</script>
+
+</body>
+</html>
